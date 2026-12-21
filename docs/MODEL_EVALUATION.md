@@ -1,0 +1,4 @@
+# Synthetic benchmark
+Run `python ml/train.py` from the root. Seed 72 generates 120 independent noisy normalized vectors per class for training and 50 independent examples per class for evaluation. Five Euclidean centroids classify normal, heat, bearing, cooling and pressure. The script correctly classified 237/250 held-out vectors (94.8%). The benchmark has no real equipment data and uses the same generator for both sets. It does not measure time to failure.
+
+Runtime features are excess heat divided by 10, vibration above two divided by two and pressure above four, each floored at zero. A missing feed overrides classification. Shared pressure anomalies on the simulated loop indicate cooling loss. A three-tick slope extrapolates temperature. The risk index combines peak deviation and positive slope, capped at 100. Neither is calibrated. Evaluate prospectively with real equipment histories before considering industrial use.

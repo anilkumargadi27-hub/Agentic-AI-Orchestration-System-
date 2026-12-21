@@ -1,0 +1,2 @@
+# Twin data contract
+The web client maps each array entry to one group, marker and temperature trace. A selected asset never owns its telemetry. The Three.js camera supports orbit, zoom, focus and overhead view. WebGL fallback presents selectable cells. Each export rewrites the current snapshot as a Y-up ASCII USD stage. The compact cube proxies preserve identifiers, temperatures, status colors and production grouping. CNC-01 maps to /World/Factory/Machining/CNC_01.

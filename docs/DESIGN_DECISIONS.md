@@ -1,0 +1,2 @@
+# Design choices
+One event loop keeps synchronous transitions atomic within a process. A lightweight classifier and lexical retrieval support CPU hosting. A small corpus makes rebuilding optional embeddings practical. Polling tolerates disconnected browser tabs and avoids permanent sockets. For multiple workers use a durable queue, transactionally versioned incident store and authenticated operators. Instrument outbox retries before connecting any external work order system.
