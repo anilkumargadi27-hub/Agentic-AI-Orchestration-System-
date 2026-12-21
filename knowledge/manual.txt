@@ -1,0 +1,10 @@
+T01|Motor overheating|For thermal overload or a hot CNC motor, reduce simulated load and inspect cooling before restart.
+B02|Bearing wear|Excessive vibration can indicate imbalance or bearing degradation. Schedule a maintenance ticket for inspection.
+C03|Cooling loss|Simultaneous heat and pressure changes across machines sharing a cooling loop warrant a coordinated stop for inspection.
+S04|Sensor offline|Treat missing telemetry as unknown equipment health. Open a sensor inspection ticket and wait for fresh data.
+P05|Pressure surge|Escalate sustained pressure excursions for simulated isolation and review.
+R06|Repeat faults|Repeated incidents warrant a root cause maintenance review before resuming full workload.
+H07|Approval policy|A human must confirm each simulated stop or workload change. Rejection leaves the incident open.
+M08|Preventive maintenance|Use recent operating trends and ticket history to prioritize inspection of recurring failures.
+Q09|Inspection station|Check camera calibration after repeated quality anomalies.
+L10|Conveyor service|Inspect belt alignment and review drive current trends during scheduled service.

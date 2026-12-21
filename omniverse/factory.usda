@@ -1,0 +1,138 @@
+#usda 1.0
+(
+ defaultPrim = "World"
+ metersPerUnit = 1
+ upAxis = "Y"
+)
+def Xform "World" {
+ def Xform "Factory" {
+def Xform "Machining" {
+def Cube "CNC_01" {
+ double size = 1
+ double3 xformOp:translate = (0, 1, 0)
+ double3 xformOp:scale = (3,2,2)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.1, 0.8, 0.5)]
+ custom string status = "Running"
+ custom string machineId = "CNC-01"
+ custom float temperature = 53.6
+}
+def Cube "Mill_02" {
+ double size = 1
+ double3 xformOp:translate = (4, 1, 0)
+ double3 xformOp:scale = (3,2,2)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.1, 0.8, 0.5)]
+ custom string status = "Running"
+ custom string machineId = "Mill-02"
+ custom float temperature = 55.2
+}
+def Cube "Cooler_03" {
+ double size = 1
+ double3 xformOp:translate = (8, 1, 0)
+ double3 xformOp:scale = (3,2,2)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.1, 0.8, 0.5)]
+ custom string status = "Running"
+ custom string machineId = "Cooler-03"
+ custom float temperature = 58.1
+}
+}
+def Xform "Assembly" {
+def Cube "Robot_04" {
+ double size = 1
+ double3 xformOp:translate = (0, 1, 4)
+ double3 xformOp:scale = (3,2,2)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.1, 0.8, 0.5)]
+ custom string status = "Running"
+ custom string machineId = "Robot-04"
+ custom float temperature = 61.7
+}
+def Cube "Press_05" {
+ double size = 1
+ double3 xformOp:translate = (4, 1, 4)
+ double3 xformOp:scale = (3,2,2)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.1, 0.8, 0.5)]
+ custom string status = "Running"
+ custom string machineId = "Press-05"
+ custom float temperature = 63.1
+}
+def Cube "Belt_06" {
+ double size = 1
+ double3 xformOp:translate = (8, 1, 4)
+ double3 xformOp:scale = (3,2,2)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.1, 0.8, 0.5)]
+ custom string status = "Running"
+ custom string machineId = "Belt-06"
+ custom float temperature = 55.5
+}
+}
+def Xform "Inspection" {
+def Cube "Camera_07" {
+ double size = 1
+ double3 xformOp:translate = (0, 1, 8)
+ double3 xformOp:scale = (3,2,2)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.1, 0.8, 0.5)]
+ custom string status = "Running"
+ custom string machineId = "Camera-07"
+ custom float temperature = 56.9
+}
+def Cube "Scanner_08" {
+ double size = 1
+ double3 xformOp:translate = (4, 1, 8)
+ double3 xformOp:scale = (3,2,2)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.1, 0.8, 0.5)]
+ custom string status = "Running"
+ custom string machineId = "Scanner-08"
+ custom float temperature = 58.3
+}
+def Cube "Motor_09" {
+ double size = 1
+ double3 xformOp:translate = (8, 1, 8)
+ double3 xformOp:scale = (3,2,2)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.1, 0.8, 0.5)]
+ custom string status = "Running"
+ custom string machineId = "Motor-09"
+ custom float temperature = 58.9
+}
+}
+def Xform "Packaging" {
+def Cube "Packer_10" {
+ double size = 1
+ double3 xformOp:translate = (0, 1, 12)
+ double3 xformOp:scale = (3,2,2)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.1, 0.8, 0.5)]
+ custom string status = "Running"
+ custom string machineId = "Packer-10"
+ custom float temperature = 62.4
+}
+def Cube "Robot_11" {
+ double size = 1
+ double3 xformOp:translate = (4, 1, 12)
+ double3 xformOp:scale = (3,2,2)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.1, 0.8, 0.5)]
+ custom string status = "Running"
+ custom string machineId = "Robot-11"
+ custom float temperature = 55.9
+}
+def Cube "Belt_12" {
+ double size = 1
+ double3 xformOp:translate = (8, 1, 12)
+ double3 xformOp:scale = (3,2,2)
+ uniform token[] xformOpOrder = ["xformOp:translate","xformOp:scale"]
+ color3f[] primvars:displayColor = [(0.1, 0.8, 0.5)]
+ custom string status = "Running"
+ custom string machineId = "Belt-12"
+ custom float temperature = 58.6
+}
+}
+}
+}
