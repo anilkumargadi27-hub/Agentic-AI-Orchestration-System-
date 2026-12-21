@@ -72,6 +72,7 @@ async def advise(case):
                     model=embed,
                     input=items,
                     input_type=kind,
+                    modality="text",
                     encoding_format="float",
                 )
                 return [
@@ -80,15 +81,21 @@ async def advise(case):
                 ]
 
             try:
-                passages = await vectors([" ".join(d[1:]) for d in docs], "passage")
+                candidates = retrieve(case["mode"]) or docs[:2]
+                passages = await vectors(
+                    [" ".join(d[1:]) for d in candidates], "passage"
+                )
                 query = (await vectors([case["mode"]], "query"))[0]
                 matches = [
                     (cosine(query, v), d)
-                    for v, d in zip(passages, docs, strict=True)
+                    for v, d in zip(passages, candidates, strict=True)
                     if len(query) == len(v)
                 ]
+                if len(matches) != len(candidates) or not query:
+                    raise ValueError()
+                result["embedding_dimensions"] = len(query)
                 result["semantic"] = [
-                    d for s, d in sorted(matches, reverse=True) if s > 0.5
+                    d for s, d in sorted(matches, reverse=True) if s > 0.15
                 ][:2]
             except httpx.HTTPStatusError as exc:
                 result["embedding_error"] = exc.response.status_code
