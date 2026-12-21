@@ -10,7 +10,7 @@ from .knowledge import retrieve
 from .usd import export
 
 plants = {}
-db = sqlite3.connect(os.getenv("STATE_DB", "factory.db"))
+db = sqlite3.connect(os.getenv("STATE_DB", "factory.db"), check_same_thread=False)
 db.execute(
     "create table if not exists memory (id text primary key, saved real, body text)"
 )

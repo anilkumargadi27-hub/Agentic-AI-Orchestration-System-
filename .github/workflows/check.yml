@@ -1,0 +1,21 @@
+name: Verify factory
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pip install -r requirements.txt pytest ruff usd-core playwright
+      - run: ruff check --select F,E9 backend tests ml && python -m pytest -q
+      - run: cd frontend && npm ci && npm test && npm run build
+      - run: playwright install --with-deps chromium
+      - run: docker build -t factory . && docker run -d -p 8111:8000 factory
+      - run: curl -f --retry 8 --retry-connrefused http://localhost:8111/health && python tests/browser.py
