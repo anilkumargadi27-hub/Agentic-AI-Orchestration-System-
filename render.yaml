@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: factorymind-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    branch: main

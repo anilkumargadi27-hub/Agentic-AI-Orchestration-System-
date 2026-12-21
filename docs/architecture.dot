@@ -1,0 +1,11 @@
+digraph G { graph [bgcolor="#0f1823",pad=".4",ranksep=".3"]; node [shape=box style="filled,rounded" fillcolor="#193649" color="#3cbfa7" fontcolor="white" fontname="DejaVu Sans" margin=".22,.14"]; edge[color="#55dabb" arrowsize=".65"];
+"Operator • React" -> "FastAPI • session" -> "Plant clock" -> "12 assets";
+"Plant clock" -> "Monitor" -> "Predict" -> "Decide" -> "Coordinate";
+"Decide" -> "Manuals + SQLite";
+"Coordinate" -> "Approval gate" -> "Simulated tools" -> "12 assets";
+"12 assets" -> "Three.js";
+"12 assets" -> "OpenUSD" -> "Kit bridge" [style=dashed];
+"Decide" -> "NIM • Nemotron + embeddings" [style=dashed];
+"NeMo evaluation" -> "Decide" [style=dashed];
+"Isaac Sim" -> "Plant clock" [style=dashed];
+}

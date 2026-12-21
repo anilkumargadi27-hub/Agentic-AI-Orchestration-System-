@@ -46,7 +46,7 @@ class Monitor:
     def process(self, p):
         groups = {}
         for m in p.machines:
-            if m["case"]:
+            if m["case"] or not m["load"]:
                 continue
             bad = (
                 m["temp"] > m["limit"]
@@ -92,7 +92,10 @@ class Monitor:
                 version=1,
             )
             p.cases.insert(0, c)
-            p.cases = p.cases[:80]
+            if len(p.cases) > 80:
+                p.cases.remove(
+                    next(x for x in reversed(p.cases) if x["state"] == "Resolved")
+                )
             p.send(
                 c, "Monitor", "Predict", "Sustained deviation", {"readings": evidence}
             )
@@ -107,6 +110,8 @@ class Predictor:
             max(0, e["pressure"] - 4),
         ]
         mode = min(model, key=lambda k: math.dist(vector, model[k]))
+        if len(c["ids"]) > 1 and e["pressure"] > 7:
+            mode = "Cooling loss"
         offline = e["state"] == "Offline"
         risk = (
             None

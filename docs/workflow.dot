@@ -1,0 +1,7 @@
+digraph G { graph [bgcolor="#0f1823",pad=".4",ranksep=".3"]; node [shape=box style="filled,rounded" fillcolor="#193649" color="#3cbfa7" fontcolor="white" fontname="DejaVu Sans" margin=".22,.14"]; edge[color="#55dabb" arrowsize=".65"];
+"Read sensors" -> "Check deviation" -> "Classify fault" -> "Retrieve history" -> "Find manuals" -> "Policy check" -> "Approval" -> "Simulate action" -> "Update twin" -> "Verify recovery" -> "Close + remember";
+"Check deviation" -> "Normal • keep sampling";
+"Approval" -> "Reject or expire" -> "Escalate";
+"Simulate action" -> "Failure" -> "Escalate";
+"Verify recovery" -> "Timeout" -> "Escalate";
+}

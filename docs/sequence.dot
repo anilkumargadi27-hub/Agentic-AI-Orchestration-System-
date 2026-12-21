@@ -1,0 +1,3 @@
+digraph G { graph [bgcolor="#0f1823",pad=".4",ranksep=".3"]; node [shape=box style="filled,rounded" fillcolor="#193649" color="#3cbfa7" fontcolor="white" fontname="DejaVu Sans" margin=".22,.14"]; edge[color="#55dabb" arrowsize=".65"];
+"01  CNC-01  /  Temperature > 75 °C twice" -> "02  Monitor → Predict  /  Observations + slope" -> "03  Predict → Decide  /  Thermal overload + risk" -> "04  Decide → Coordinate  /  T01 + reduce load" -> "05  Operator → Coordinate  /  Confirm revision" -> "06  Coordinate → Twin  /  Work order + 28% load" -> "07  Coordinate → Monitor  /  3 stable samples";
+}
