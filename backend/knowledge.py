@@ -72,8 +72,6 @@ async def advise(case):
                     model=embed,
                     input=items,
                     input_type=kind,
-                    modality="text",
-                    encoding_format="float",
                 )
                 return [
                     dict(enumerate(x["embedding"]))
