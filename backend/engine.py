@@ -165,12 +165,23 @@ class Decision:
         )
         if kb.key and (kb.model or kb.embed) and time.monotonic() - p.inference > 60:
             p.inference = time.monotonic()
+            c["provider"] = "NVIDIA pending · local policy"
             asyncio.create_task(self.enhance(c))
 
     async def enhance(self, c):
         try:
-            result = await asyncio.wait_for(kb.advise(c), 12)
-            c.update(**result, provider="NVIDIA response + local policy")
+            result = await asyncio.wait_for(kb.advise(c), 48)
+            active = []
+            if result.get("advice"):
+                active.append("Nemotron")
+            if "semantic" in result:
+                active.append("NVIDIA embeddings")
+            c.update(
+                **result,
+                provider=" + ".join(active + ["local policy"])
+                if active
+                else "Local fallback · NVIDIA unavailable",
+            )
         except Exception:
             c.update(provider="Local fallback · NVIDIA unavailable")
 

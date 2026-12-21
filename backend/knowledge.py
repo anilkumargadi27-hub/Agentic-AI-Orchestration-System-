@@ -56,7 +56,7 @@ async def advise(case):
     async with httpx.AsyncClient(
         base_url="https://integrate.api.nvidia.com/v1/",
         headers={"Authorization": f"Bearer {key}"},
-        timeout=6,
+        timeout=15,
         transport=httpx.AsyncHTTPTransport(retries=1),
     ) as client:
 
@@ -79,36 +79,56 @@ async def advise(case):
                     for x in sorted(r["data"], key=lambda i: i["index"])
                 ]
 
-            passages = await vectors([" ".join(d[1:]) for d in docs], "passage")
-            query = (await vectors([case["mode"]], "query"))[0]
-            matches = [
-                (cosine(query, v), d)
-                for v, d in zip(passages, docs, strict=True)
-                if len(query) == len(v)
-            ]
-            result["semantic"] = [
-                d for s, d in sorted(matches, reverse=True) if s > 0.5
-            ][:2]
+            try:
+                passages = await vectors([" ".join(d[1:]) for d in docs], "passage")
+                query = (await vectors([case["mode"]], "query"))[0]
+                matches = [
+                    (cosine(query, v), d)
+                    for v, d in zip(passages, docs, strict=True)
+                    if len(query) == len(v)
+                ]
+                result["semantic"] = [
+                    d for s, d in sorted(matches, reverse=True) if s > 0.5
+                ][:2]
+            except httpx.HTTPStatusError as exc:
+                result["embedding_error"] = exc.response.status_code
+            except httpx.RequestError:
+                result["embedding_error"] = "network"
+            except (ValueError, IndexError, KeyError, TypeError):
+                result["embedding_error"] = "invalid response"
         if model:
-            payload = {
-                k: case[k] for k in ("mode", "evidence", "action", "sources", "risk")
-            }
-            r = await call(
-                "chat/completions",
-                model=model,
-                max_tokens=512,
-                messages=[
-                    {
-                        "role": "user",
-                        "content": "Review this simulation only. Human approval required. Return JSON with action copied exactly and a short explanation. "
-                        + json.dumps(payload | result),
-                    }
-                ],
-            )
-            response = json.loads(r["choices"][0]["message"]["content"])
-            if response["action"] != case["action"] or not isinstance(
-                response["explanation"], str
-            ):
-                raise ValueError()
-            result["advice"] = response["explanation"][:400]
+            try:
+                payload = {
+                    k: case[k]
+                    for k in ("mode", "evidence", "action", "sources", "risk")
+                }
+                r = await call(
+                    "chat/completions",
+                    model=model,
+                    max_tokens=512,
+                    temperature=0.1,
+                    chat_template_kwargs={"enable_thinking": False},
+                    messages=[
+                        {
+                            "role": "user",
+                            "content": "Review this simulation only. Human approval required. Return only a JSON object with keys action (copied exactly) and explanation (one sentence). "
+                            + json.dumps(payload | result),
+                        }
+                    ],
+                )
+                raw = r["choices"][0]["message"]["content"] or ""
+                response = json.loads(
+                    raw.strip().removeprefix("```json").removesuffix("```").strip()
+                )
+                if response["action"] != case["action"] or not isinstance(
+                    response["explanation"], str
+                ):
+                    raise ValueError()
+                result["advice"] = response["explanation"][:400]
+            except httpx.HTTPStatusError as exc:
+                result["chat_error"] = exc.response.status_code
+            except httpx.RequestError:
+                result["chat_error"] = "network"
+            except (ValueError, IndexError, KeyError, TypeError):
+                result["chat_error"] = "invalid response"
         return result

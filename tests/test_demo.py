@@ -149,3 +149,29 @@ def test_duplicate_fault_rejected():
         p.trigger(0, "vibration")
     advance(p, 20)
     assert len(p.cases) == 1
+
+
+def test_advisory_without_embeddings(monkeypatch):
+    from backend import knowledge
+    import asyncio
+    import httpx
+
+    async def post(client, path, **kw):
+        req = httpx.Request("POST", "https://example.invalid/")
+        if path == "embeddings":
+            return httpx.Response(404, request=req)
+        content = '{"action":"Inspect","explanation":"Check sensor."}'
+        return httpx.Response(
+            200, request=req, json={"choices": [{"message": {"content": content}}]}
+        )
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", post)
+    monkeypatch.setattr(knowledge, "model", "test")
+    monkeypatch.setattr(knowledge, "embed", "test")
+    c = dict(
+        mode="Sensor offline", evidence=[], sources=[], action="Inspect", risk=None
+    )
+    assert asyncio.run(knowledge.advise(c)) == {
+        "embedding_error": 404,
+        "advice": "Check sensor.",
+    }
