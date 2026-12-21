@@ -110,3 +110,42 @@ def test_isolation():
             ).status_code
             == 409
         )
+
+
+def test_optional_provider_failure(monkeypatch):
+    import asyncio
+    from backend import knowledge
+
+    async def unavailable(case):
+        raise TimeoutError()
+
+    monkeypatch.setattr(knowledge, "advise", unavailable)
+    p = Plant()
+    p.trigger(0, "heat")
+    advance(p)
+    c = p.cases[0]
+    original = c["action"]
+    asyncio.run(p.agents["Decide"].enhance(c))
+    assert "fallback" in c["provider"]
+    assert c["state"] == "Approval required" and original == c["action"]
+
+
+def test_force_verification_timeout():
+    p = Plant()
+    p.trigger(0, "heat")
+    advance(p)
+    c = p.cases[0]
+    p.decide(c["id"], 1, True)
+    p.step()
+    p.machines[0]["fault"] = "heat"
+    advance(p, 48)
+    assert c["state"] == "Escalated" and "end" not in c
+
+
+def test_duplicate_fault_rejected():
+    p = Plant()
+    p.trigger(0, "heat")
+    with pytest.raises(ValueError):
+        p.trigger(0, "vibration")
+    advance(p, 20)
+    assert len(p.cases) == 1

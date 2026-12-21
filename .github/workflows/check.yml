@@ -19,3 +19,18 @@ jobs:
       - run: playwright install --with-deps chromium
       - run: docker build -t factory . && docker run -d -p 8111:8000 factory
       - run: curl -f --retry 8 --retry-all-errors --retry-delay 2 http://localhost:8111/health && python tests/browser.py
+  release:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish first verified demonstration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if test -s docs/demo/FactoryMind-AI-Demo.mp4 && ! gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release create v1.0.0 --target "$GITHUB_SHA" --title 'v1.0.0 — FactoryMind AI' --notes 'Four-agent smart factory simulation with human approval, browser twin and OpenUSD snapshot. Synthetic English narration. Optional NVIDIA services and Kit runtime have not been verified.' docs/demo/FactoryMind-AI-Demo.mp4 docs/demo/FactoryMind.srt docs/Assessment.pdf omniverse/factory.usda docs/architecture.png docs/workflow.png
+          fi
